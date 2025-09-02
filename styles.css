@@ -1,0 +1,383 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Importar fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inria+Serif:ital,wght@1,700&display=swap');
+
+/* Variables CSS */
+:root {
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --primary-color: #000;
+    --hover-color: #333;
+    --background-color: #fff;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--primary-color);
+    background-color: var(--background-color);
+    min-height: 100vh;
+    padding-bottom: 80px; /* Espacio para footer fijo */
+}
+
+/* Header fijo en la parte superior */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #eee;
+    z-index: 1000;
+}
+
+/* Logo/título a la izquierda */
+header h1 {
+    font-family: var(--font-family);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Navegación a la derecha */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 10px 0;
+    position: relative;
+    display: block;
+}
+
+/* Hover effect */
+nav ul li a:hover {
+    color: var(--hover-color);
+    opacity: 0.7;
+}
+
+/* Contenido principal */
+main {
+    margin-top: 80px; /* Espacio para header fijo */
+    padding: 40px;
+    min-height: calc(100vh - 160px);
+}
+
+/* Footer fijo en la parte inferior */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 40px;
+    background-color: var(--background-color);
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+footer p {
+    font-family: var(--font-family);
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        position: relative;
+    }
+    
+    body {
+        padding-bottom: 120px;
+    }
+    
+    main {
+        margin-top: 0;
+        padding: 20px;
+    }
+    
+    nav ul {
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav ul li a {
+        font-size: 13px;
+    }
+    
+    header h1 {
+        font-size: 1.3rem;
+    }
+    
+    footer {
+        padding: 15px 20px;
+    }
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    background: url('https://i.pinimg.com/originals/a5/2c/9e/a52c9ea57905701a6ecaa1358c279f2a.gif') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+/* Elipse con logo (SVG) */
+.hero-logo {
+    width: 1176px;
+    max-width: 90%; /* responsive */
+    height: auto;
+    margin: 0 auto 25px;
+}
+.hero-logo svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.hero-logo text {
+    font-family: 'Inria Serif', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 72px;
+    fill: white;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+/* Botón principal */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+
+/* Catálogo */
+.catalogo {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.catalogo h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.catalogo-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.catalogo-item {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.catalogo-item:hover {
+  transform: translateY(-5px);
+}
+
+.catalogo-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.catalogo-item h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.catalogo-item p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* ====== ABOUT ====== */
+.hero-about {
+  background: url('about-hero.jpg') no-repeat center/cover; /* poné tu foto de motores */
+  height: 65vh; /* más baja que la home */
+}
+.about-title {
+  font-family: 'Inria Serif', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+}
+.about-subtitle {
+  opacity: .9;
+  margin: 6px 0 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.about-lead {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.about-lead h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  margin-bottom: 12px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+}
+.feature {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+.feature .icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: #111;
+  display: grid; place-items: center;
+  margin-bottom: 12px;
+}
+.feature .icon svg { width: 26px; height: 26px; fill: #fff; }
+.feature h3 { font-size: 1.05rem; margin-bottom: 6px; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+}
+.about-block h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.bullets { margin-top: 10px; padding-left: 18px; }
+.bullets li { margin: 6px 0; }
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+.stat {
+  background: #111;
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.stat span { display:block; font-weight: 700; font-size: 1.1rem; }
+.stat small { opacity:.8; }
+
+.about-cta {
+  text-align: center;
+  padding-top: 10px;
+  padding-bottom: 80px;
+}
+.about-cta h3 { font-size: 1.4rem; margin-bottom: 8px; }
+
+/* nav active */
+nav ul li a.active {
+  opacity: .7;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .about-features { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .stat-cards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .hero-about { height: 55vh; }
+}
